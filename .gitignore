@@ -5,6 +5,7 @@ Release/
 .settings/
 .metadata/
 Drivers/
+
 # ===== CubeMX =====
 *.mxproject
 
