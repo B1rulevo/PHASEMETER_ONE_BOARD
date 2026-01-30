@@ -64,7 +64,7 @@ static void ILI9341_SetAddressWindow(uint16_t x0, uint16_t y0, uint16_t x1, uint
 
 void ILI9341_Init() {
     ILI9341_Unselect();
-    HAL_Delay(10);
+    HAL_Delay(20);
     ILI9341_Select();
     ILI9341_Reset();
 
@@ -72,7 +72,7 @@ void ILI9341_Init() {
 
     // SOFTWARE RESET
 //    ILI9341_WriteCommand(0x01);
-//    HAL_Delay(1000);
+    HAL_Delay(20);
 
     // POWER CONTROL A
     ILI9341_WriteCommand(0xCB);

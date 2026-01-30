@@ -51,8 +51,11 @@
 //! THE POSSIBILITY OF SUCH DAMAGE.
 //
 //*****************************************************************************
-//#include <stdio.h>
+#include <string.h>
+
 #include "w5500.h"
+
+#include "spi.h"
 
 #define _W5500_SPI_VDM_OP_          0x00
 #define _W5500_SPI_FDM_OP_LEN1_     0x01
@@ -61,6 +64,14 @@
 
 #if   (_WIZCHIP_ == 5500)
 ////////////////////////////////////////////////////
+
+//__attribute__((section(".dma_buffer")))
+//__attribute__((aligned(32)))
+//static uint8_t w5500_dma_tx_buf[512 + 3];
+
+//__attribute__((section(".dma_buffer")))
+//__attribute__((aligned(32)))
+//static uint8_t w5500_dma_rx_dummy[512 + 3];
 
 uint8_t  WIZCHIP_READ(uint32_t AddrSel)
 {
@@ -184,7 +195,6 @@ void     WIZCHIP_WRITE_BUF(uint32_t AddrSel, uint8_t* pBuf, uint16_t len)
    WIZCHIP_CRITICAL_EXIT();
 }
 
-
 uint16_t getSn_TX_FSR(uint8_t sn)
 {
    uint16_t val=0,val1=0;
@@ -237,6 +247,47 @@ void wiz_send_data(uint8_t sn, uint8_t *wizdata, uint16_t len)
    setSn_TX_WR(sn,ptr);
 }
 
+//int32_t w5500_tx_write_dma(uint8_t sn, uint8_t *buf, uint16_t len)
+//{
+//  uint16_t freesize;
+//  uint16_t tx_wr;
+//  uint16_t addr;
+//  uint8_t  sr;
+//
+//  sr = getSn_SR(sn);
+//  if (sr != SOCK_ESTABLISHED && sr != SOCK_CLOSE_WAIT)
+//      return -1;
+//
+//  freesize = getSn_TX_FSR(sn);
+//  if (freesize < len)
+//      return -2;
+//
+//  tx_wr = getSn_TX_WR(sn);
+//
+//  addr = ((uint32_t)tx_wr << 8) + (WIZCHIP_TXBUF_BLOCK(sn) << 3);
+//
+//  wiz_write_buf_dma(sn, addr, buf, len);
+//
+//  return len;
+//}
+
+//void wiz_write_buf_dma(uint16_t addr, uint8_t *buf, uint16_t len)
+//{
+//  uint8_t header[3];
+//
+//  header[0] = (addr & 0x00FF0000) >> 16;
+//  header[1] = (addr & 0x0000FF00) >> 8;
+//  header[2] = (addr & 0x000000FF) >> 0;
+//
+//  memcpy(&w5500_dma_tx_buf[3], buf, len);
+//
+//  SCB_CleanDCache_by_Addr( (uint32_t *)w5500_dma_tx_buf, len + 3);
+//
+//  HAL_GPIO_WritePin(SPI1_CS_GPIO_Port, SPI1_CS_Pin, GPIO_PIN_RESET);
+//
+//  HAL_SPI_TransmitReceive_DMA(&hspi1, w5500_dma_tx_buf, w5500_dma_rx_dummy, len + 3);
+//}
+
 void wiz_recv_data(uint8_t sn, uint8_t *wizdata, uint16_t len)
 {
    uint16_t ptr = 0;
@@ -253,7 +304,6 @@ void wiz_recv_data(uint8_t sn, uint8_t *wizdata, uint16_t len)
    
    setSn_RX_RD(sn,ptr);
 }
-
 
 void wiz_recv_ignore(uint8_t sn, uint16_t len)
 {

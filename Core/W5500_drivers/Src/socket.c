@@ -382,7 +382,6 @@ int32_t send(uint8_t sn, uint8_t * buf, uint16_t len)
    return (int32_t)len;
 }
 
-
 int32_t recv(uint8_t sn, uint8_t * buf, uint16_t len)
 {
    uint8_t  tmp = 0;

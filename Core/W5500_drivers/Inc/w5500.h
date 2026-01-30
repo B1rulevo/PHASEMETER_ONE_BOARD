@@ -2097,6 +2097,9 @@ void wiz_recv_data(uint8_t sn, uint8_t *wizdata, uint16_t len);
  */
 void wiz_recv_ignore(uint8_t sn, uint16_t len);
 
+int32_t w5500_tx_write_dma(uint8_t sn, uint8_t *buf, uint16_t len);
+void wiz_write_buf_dma(uint16_t addr, uint8_t *buf, uint16_t len);
+
 /// @cond DOXY_APPLY_CODE
 #endif
 /// @endcond

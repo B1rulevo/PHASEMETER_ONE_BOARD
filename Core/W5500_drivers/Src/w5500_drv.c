@@ -41,6 +41,8 @@ extern volatile u8 lan_state;
 
 extern uint16_t sock_is_sending; //FIXME
 
+uint8_t test_data[512]; //FIXME
+
 int32_t state_recv;
 uint8_t reqnr;
 uint8_t rIP[4];
@@ -51,6 +53,14 @@ wiz_NetInfo gWIZNETINFO = { .mac  = {0x00, 0x08, 0xdc, 0xab, 0xcd, 0xef},
                             .gw   = {172, 168,  10,   1},
                             .dns  = {8, 8, 8, 8},
                             .dhcp = NETINFO_STATIC };
+
+static w5500_dma_ctx_t w5500_dma;
+
+//void testLoop() // FIXME
+//{
+//  w5500_tx_write_dma(TCP_SOCKET, test_data, 512);
+//  HAL_Delay(1000);
+//}
 
 static inline void W5500_Select(void)
 {
@@ -405,4 +415,17 @@ void w5500_recv_pck(u16 dat_sz, SocketError *sock_err, i32 *bytes_writ)
   if(*bytes_writ > 0){
     w5500_hand_pck(&buff_pck, dat_sz);
   }
+}
+
+void w5500_endOfTransmission()
+{
+  setSn_TX_WR(
+      w5500_dma.sn,
+      (uint16_t)(w5500_dma.tx_wr + w5500_dma.len)
+  );
+
+  setSn_CR(w5500_dma.sn, Sn_CR_SEND);
+  while (getSn_CR(w5500_dma.sn));
+
+  w5500_dma.busy = 0;
 }

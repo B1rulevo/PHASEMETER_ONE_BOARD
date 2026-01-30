@@ -141,7 +141,7 @@ int main(void)
   /* USER CODE BEGIN 2 */
   printf("Devices initialization!\n");
 
-  HAL_Delay(100);
+  HAL_Delay(200);
 
   //HAL_TIM_Base_Start_IT(&htim2); /* LED timer */
   ILI9341_Init();
@@ -159,7 +159,9 @@ int main(void)
 
   printf("Devices inited!\n");
 
-  HAL_Delay(500);
+  HAL_Delay(200);
+
+//  testLoop();
   /* USER CODE END 2 */
 
   /* Infinite loop */

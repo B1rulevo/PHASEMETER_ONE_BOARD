@@ -70,10 +70,21 @@ typedef enum{
     SIGN_GET         =  5,
 } SETTINGS_Cmd;
 
+typedef struct {
+    uint8_t  sn;
+    uint16_t len;
+    uint16_t tx_wr;
+    volatile uint8_t busy;
+} w5500_dma_ctx_t;
+
+void testLoop(void); //FIXME
+
 void W5500_InitInterrupts(uint8_t s);
 void W5500_init(void);            /* Initialization of W5500 module*/
 W5500_RequestResult W5500_poll_IT(void);  /* Handle TCP server*/
 void W5500_WaitForConnection(void);
 void w5500_recv_pck(u16, SocketError*, i32*); /* Read available data from W5500 */
+
+void w5500_endOfTransmission();
 
 #endif /* INC_W5500_DRV_H_ */
