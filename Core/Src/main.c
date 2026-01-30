@@ -99,7 +99,6 @@ int main(void)
 
   /* Enable D-Cache---------------------------------------------------------*/
   SCB_EnableDCache();
-  //SCB_DisableDCache();
 
   /* MCU Configuration--------------------------------------------------------*/
 

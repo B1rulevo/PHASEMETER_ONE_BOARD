@@ -48,7 +48,7 @@ MenuItem setSign[] = {
 };
 
 MenuItem rootMenu[] = {
-  {"algorithm", NULL, setAlgorithm, 2, false, false},
+  {"algorithm", NULL, setAlgorithm, 3, false, false},
   {"scale",     NULL, setScale    , 6, false, false},
   {"sign",      NULL, setSign     , 2, false, false},
 };
