@@ -168,14 +168,22 @@ void initMenu(void)
   size_t __currMenuSize;
   __currMenuSize = sizeof(setScale)/sizeof(setScale[0]);
   setYellowMark((MenuItem *)setScale, __currMenuSize, (uint32_t)phasemeterScale);
+
   __currMenuSize = sizeof(setAlgorithm)/sizeof(setAlgorithm[0]);
   if (phasemeterFuncPtr == phasemeterLoopOld) {
     setYellowMark((MenuItem *)setAlgorithm, __currMenuSize, 0);
+  } else if (phasemeterFuncPtr == phasemeterLoopNew)  {
+    setYellowMark((MenuItem *)setAlgorithm, __currMenuSize, 1);
   } else {
-    setYellowMark((MenuItem *)setAlgorithm, 2, 1);
+    setYellowMark((MenuItem *)setAlgorithm, __currMenuSize, 2);
   }
+
   __currMenuSize = sizeof(setSign)/sizeof(setSign[0]);
-  setYellowMark((MenuItem *)setSign, 2, (uint32_t)phasemeterSign);
+  if (phasemeterSign == 1) {
+    setYellowMark((MenuItem *)setSign, __currMenuSize, 0);
+  } else {
+    setYellowMark((MenuItem *)setSign, __currMenuSize, 1);
+  }
 }
 
 void handleMenu(void)

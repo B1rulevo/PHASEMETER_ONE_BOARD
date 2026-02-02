@@ -15,16 +15,7 @@ extern u8 chip_id;
 
 extern SPI_HandleTypeDef hspi1;
 extern SPI_HandleTypeDef hspi4;
-//
-//extern DEV_GEN_State dev_state;
-//
-//extern u16 rx_len;
-//
-//extern Sensitivity_state sens;
-//extern u16 disc_freq;
-//extern u32 data_size;
-//extern u8 time_wnd;
-//extern u8 data[DATA_SZ_DEFAULT];
+
 extern volatile InterruptType int_fl;
 
 extern ScaleValue phasemeterScale;
@@ -55,12 +46,6 @@ wiz_NetInfo gWIZNETINFO = { .mac  = {0x00, 0x08, 0xdc, 0xab, 0xcd, 0xef},
                             .dhcp = NETINFO_STATIC };
 
 static w5500_dma_ctx_t w5500_dma;
-
-//void testLoop() // FIXME
-//{
-//  w5500_tx_write_dma(TCP_SOCKET, test_data, 512);
-//  HAL_Delay(1000);
-//}
 
 static inline void W5500_Select(void)
 {
